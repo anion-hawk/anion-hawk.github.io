@@ -21,4 +21,6 @@ title: "Experience"
 
 ## Leadership & Other Service
 
-_Nothing here yet._
+- **Director of Logistics**, BUET Cyber Security Club — _2024 — 25_
+- **Photography and Videography Coordinator**, IEEE Computer Society BUET Student Branch — _2024 — 25_
+- **Core Organizer**, BUET CSE Fest — _2024_
