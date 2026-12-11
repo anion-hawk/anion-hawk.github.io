@@ -1,0 +1,24 @@
+locale = "en"
+label = "English"
+weight = 1
+title = "Anindya Hoque"
+
+[params]
+  displayName = "English"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "2 January 2006"
+  description = "Portfolio of Anindya Hoque"
+
+[params.author]
+  name = "Anindya Hoque"
+  email = "anindyahoque@gmail.com"
+  image = "images/profile.jpg"
+  headline = "Fall '27 Aspirant  |  Lecturer, CSE @ UIU"
+  bio = "👋 Hi, I'm Anindya. Write a few sentences about yourself here — background, what you work on, and what you're currently interested in."
+  links = [
+    { email = "mailto:anindyahoque@gmail.com" },
+    { linkedin = "https://www.linkedin.com/in/anindya-hoque" },
+    { github = "https://github.com/anion-hawk" },
+    { globe = "https://cse.uiu.ac.bd/faculty/anindya-hoque/" },
+  ]

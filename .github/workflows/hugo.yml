@@ -36,6 +36,13 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Compile CV
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: cv.tex
+          working_directory: cv
+      - name: Copy CV PDF into static
+        run: cp cv/cv.pdf static/cv.pdf
       - name: Build with Hugo
         run: |
           hugo \

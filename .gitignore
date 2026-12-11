@@ -1,4 +1,9 @@
 public/
-resources/_gen/
+resources/
 .hugo_build.lock
 .DS_Store
+static/cv.pdf
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.pdf

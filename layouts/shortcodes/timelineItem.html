@@ -1,0 +1,94 @@
+{{ $icon := .Get "icon" | default "check" }}
+{{ $logo := .Get "logo" }}
+{{ $url := .Get "url" }}
+{{ $md := .Get "md" | default false }}
+{{ $header := .Get "header" }}
+{{ $badge := .Get "badge" }}
+{{ $subheader := .Get "subheader" }}
+
+{{ $logoImg := "" }}
+{{ $logoIsAbs := false }}
+{{ if $logo }}
+  {{ $logoIsAbs = (urls.Parse $logo).IsAbs }}
+  {{ if not $logoIsAbs }}
+    {{ $logoImg = resources.Get $logo }}
+  {{ end }}
+{{ end }}
+
+{{ $hasLogo := or $logoImg $logoIsAbs }}
+
+<li>
+  <div class="flex">
+    {{ if $hasLogo }}
+      <div class="tl-logo">
+        {{ if $logoImg }}
+          <img src="{{ $logoImg.RelPermalink }}" alt="" class="nozoom">
+        {{ else }}
+          <img src="{{ $logo | absURL }}" alt="" class="nozoom">
+        {{ end }}
+      </div>
+      <div class="block p-6 rounded-lg shadow-2xl flex-1 ms-2 mb-10 break-words">
+        <div class="flex justify-between">
+          {{ if $header }}
+            <h2 class="mt-0">
+              {{ if $url }}<a href="{{ $url }}" target="_blank" rel="noopener">{{ $header }}</a>{{ else }}{{ $header }}{{ end }}
+            </h2>
+          {{ end }}
+          {{ if $badge }}
+            <h3 class="">
+              {{ partial "badge" $badge }}
+            </h3>
+          {{ end }}
+        </div>
+        {{ if $subheader }}
+          <h4 class="mt-0">
+            {{ $subheader }}
+          </h4>
+        {{ end }}
+        <div class="mb-6">
+          {{ if $md }}
+            {{- .Inner | markdownify -}}
+          {{ else }}
+            {{- .Inner -}}
+          {{ end }}
+        </div>
+      </div>
+    {{ else }}
+      <div
+        class="bg-primary-500 dark:bg-primary-300 text-neutral-50 dark:text-neutral-700 min-w-[30px] h-8 text-2xl flex items-center justify-center rounded-full ltr:-ml-12 rtl:-mr-[79px] mt-5">
+        {{ $iconSVG := resources.Get (print "icons/" $icon ".svg") }}
+        {{ if $iconSVG }}
+          {{ partial "icon" $icon }}
+        {{ else }}
+          {{ $icon }}
+        {{ end }}
+      </div>
+      <div class="block p-6 rounded-lg shadow-2xl flex-1 ms-6 mb-10 break-words">
+        <div class="flex justify-between">
+          {{ if $header }}
+            <h2 class="mt-0">
+              {{ if $url }}<a href="{{ $url }}" target="_blank" rel="noopener">{{ $header }}</a>{{ else }}{{ $header }}{{ end }}
+            </h2>
+          {{ end }}
+          {{ if $badge }}
+            <h3 class="">
+              {{ partial "badge" $badge }}
+            </h3>
+          {{ end }}
+        </div>
+        {{ if $subheader }}
+          <h4 class="mt-0">
+            {{ $subheader }}
+          </h4>
+        {{ end }}
+        <div class="mb-6">
+          {{ if $md }}
+            {{- .Inner | markdownify -}}
+          {{ else }}
+            {{- .Inner -}}
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+  </div>
+</li>

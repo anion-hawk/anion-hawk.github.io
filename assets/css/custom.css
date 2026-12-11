@@ -1,0 +1,43 @@
+.max-w-prose {
+  max-width: 120ch;
+}
+
+/* Timeline logo markers (used by the timelineItem shortcode override).
+   Positioned the same way the theme's own plain-icon timeline markers are
+   (a flex sibling pulled left with a negative start-margin), not with
+   absolute positioning — the icon markers always land correctly on the
+   line, so this reuses that same proven mechanism instead of an
+   independent one. The theme's icon marker is ~32px wide with a -48px
+   (-ml-12) start-margin, i.e. its center sits 32px left of its natural
+   flex position. Scaled for this 80px (5rem) squircle, that same -32px
+   center offset requires margin-inline-start: -32px - 40px = -72px. */
+.tl-logo {
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  margin-top: 0.5rem;
+  margin-inline-start: -4.5rem;
+  box-sizing: border-box;
+  /* Squircle, not a true circle: a modest radius only nicks the very tips
+     of a square logo's corners instead of slicing deep into it, so the
+     whole logo stays visible without needing tight inset padding. */
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  /* Flex-centering + max-width/max-height is a more foolproof way to scale
+     an image down to fit a box than object-fit, which some setups seem to
+     ignore here. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tl-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}

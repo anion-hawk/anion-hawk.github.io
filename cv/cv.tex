@@ -1,0 +1,234 @@
+% ============================================================
+%  Academic CV for PhD applications.  Compile with pdfLaTeX.
+%
+%  How to use
+%   1. Replace every [bracketed] placeholder.
+%   2. Delete any section you cannot fill. No empty headings.
+%   3. Reorder sections to put your strongest evidence first.
+%
+%  Machine readability: keep one column; avoid tables, text
+%  boxes, icons, photos, and skill bars.
+% ============================================================
+\documentclass[11pt,a4paper]{article} % use letterpaper for US/Canada
+
+% --- Text extraction. Ligatures and kerning are off so words never
+%     split. Type \textendash{} for a dash, since -- will not join.
+\usepackage{cmap}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = *}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Your details (edit here) ----------
+\newcommand{\cvname}{Anindya Hoque}
+\newcommand{\cvemail}{anindyahoque@gmail.com}
+\newcommand{\cvdisplayemail}{anindyahoque AT gmail DOT com}
+\newcommand{\cvphone}{+880 1991-947827}
+\newcommand{\cvweb}{anion-hawk.github.io}
+\newcommand{\cvgithub}{github.com/anion-hawk}
+\newcommand{\cvgithubuser}{anion-hawk}
+\newcommand{\cvlinkedin}{linkedin.com/in/anindya-hoque}
+\newcommand{\cvlinkedinuser}{anindya-hoque}
+% \newcommand{\cvscholar}{[ORCID or Google Scholar URL]}
+
+\hypersetup{pdftitle={\cvname{} - Curriculum Vitae},
+  pdfauthor={\cvname}, pdfsubject={Curriculum Vitae}}
+
+% ---------- Layout ----------
+\setlength{\parindent}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1pt, topsep=2pt, parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\small \textbf{Page \thepage\ of \pageref*{LastPage}}}
+
+% ---------- Commands ----------
+% \entry{Organisation}{Location} -- starts a new org block;
+% follow with one or more \role{Degree/Job Title}{Dates} lines,
+% each optionally followed by its own itemize of bullets.
+\newcommand{\entry}[2]{%
+  \par\addvspace{5pt}%
+  \textbf{#1}\hfill #2\par\nopagebreak}
+% \role{Degree/Job Title}{Dates}
+\newcommand{\role}[2]{%
+  #1\hfill \textit{#2}\par\nopagebreak}
+% \project{Title}{Dates}
+\newcommand{\project}[2]{%
+  \par\addvspace{5pt}\textbf{#1}\hfill #2 \par\nopagebreak}
+\newcommand{\award}[3]{
+  \par\textbf{#1;}\quad #2 \hfill \emph{#3} \par\nopagebreak}
+
+\begin{document}
+
+% ---------- Header (in the body, so parsers see it) ----------
+\begin{center}
+  {\LARGE\bfseries \cvname}\par\vspace{4pt}
+  Email: \href{mailto:\cvemail}{\cvdisplayemail} \quad Phone: \cvphone\par
+  Web: \href{https://\cvweb}{\cvweb} \quad
+  GitHub: \href{https://\cvgithub}{\cvgithubuser} \quad
+  LinkedIn: \href{https://\cvlinkedin}{\cvlinkedinuser}
+  % \par
+  % Research profile: \cvscholar
+\end{center}
+
+% \section{Research Interests}
+% Database systems, with a focus on storage engines and key-value stores; particularly LSM-tree compaction, and applying learned and reinforcement-learning-based methods to adapt storage behavior to workload.
+
+
+\section{Education}
+\entry{Bangladesh University of Engineering and Technology (BUET)}{Dhaka, Bangladesh}
+\role{Bachelor of Science (B.Sc.) in Computer Science \& Engineering}{Feb 2020 \textendash{} Mar 2025}
+\begin{itemize}
+  \item GPA: 3.72/4.00
+  \item Notable Courses: \textit{Database Management Systems, Computer Architecture, Compiler Design, Computer Graphics, Fault Tolerant Systems, Simulation and Modelling.}
+  % \item Thesis: \textquotedblleft{}Injecting Emotions in Open-Domain Conversations with an LLM through Leveraging Appraisal Theory\textquotedblright{}. Supervisor: Dr. A. B. M. Alim Al Islam
+\end{itemize}
+
+\entry{S.F.X. Greenherald International School}{Dhaka, Bangladesh}
+\role{CAIE A Levels}{Jun 2019}
+\begin{itemize}
+  \item 6 A*s (Equivalent GPA: 5.00/5.00)
+\end{itemize}
+\role{CIE O Levels}{Jun 2017}
+\begin{itemize}
+  \item 11 A*s (Equivalent GPA: 5.00/5.00)
+\end{itemize}
+
+
+\section{Research Experience}
+\project{Learned Compaction Control for LSM-Tree Storage Engines}{Sep 2025 \textendash{} Present}
+\textit{Remote Graduate Intern @ CHiLL Lab, UMass Boston; Supervisor: \href{https://www.cs.umb.edu/~tpapon/}{Dr. Tarikul Islam Papon}  \\ Currently preparing manuscript.}
+\begin{itemize}
+  \item The goal of this project is to use reinforcement learning to decide compaction triggers in LSM-Trees, replacing static, hand-tuned settings that cannot adapt when workloads change.
+  \item Designing the system to adapt to dynamic access patterns in runtime and balance read and write costs.
+  \item Built the experiment infrastructure for training and evaluating compaction policies in RocksDB, covering benchmarking, machine calibration, controlled baselines and statistical evaluation.
+\end{itemize}
+
+\project{Injecting Emotions in Open-Domain Conversations with an LLM through Leveraging Appraisal Theory}{Aug 2024 \textendash{} Mar 2025}
+\textit{Undergraduate Thesis @ Dept. of CSE, BUET; Supervisor: \href{https://sites.google.com/site/abmalimalislam}{Dr. A. B. M. Alim Al Islam}}
+\begin{itemize}
+  \item The goal of this project was to make a small LLM (Llama-3.2-3B) hold human-like, emotionally consistent multi-turn conversations through a structured external emotion model.
+  \item Designed an appraisal-theory emotion model that included agent memory (goals, standards, events, personality, mood), emotion decay and ethics-based emotion regulation.
+  \item Observed an improvement in emotion appropriateness, expressiveness and satisfaction compared to baselines in user studies.
+\end{itemize}
+
+\project{Comparative Security Analysis of QKD Protocols}{Nov 2023 \textendash{} Jul 2024}
+\textit{Undergraduate Researcher @ Next-Generation Computing Group, BUET; Supervisor: \href{https://sites.google.com/site/abmalimalislam}{Dr. A. B. M. Alim Al Islam}}
+\begin{itemize}
+  \item Investigated the security, efficiency, and practical robustness of BB84-family quantum key distribution (QKD) protocols, with emphasis on variants that replace true quantum randomness with pseudo-random functions for basis selection.
+  \item Conducted a comprehensive literature survey covering composable finite-key security proofs, randomness-dependent attack models, and key-rate analysis under realistic channel conditions.
+\end{itemize}
+
+
+\section{Employment}
+\entry{United International University (UIU)}{Dhaka, Bangladesh}
+\role{Lecturer, Department of Computer Science and Engineering}{Feb 2026 \textendash{} Present}
+\begin{itemize}
+  \item Courses taught: Database Management Systems, Data Structures and Algorithms II, Compiler Design.
+  \item Teaching 4 \textendash{} 6 sections per trimester, with 30 \textendash{} 40 students each.
+\end{itemize}
+
+\begin{samepage}
+\entry{Therap (BD) Ltd.}{Dhaka, Bangladesh}
+\role{Associate Software Engineer}{Apr 2025 \textendash{} Feb 2026}
+\begin{itemize}
+  \item Maintained an electronic documentation solution serving more than 15,000 human service organizations.
+  \item Maintained an SFTP-based solution powered by a batch application server and cron-driven job execution that periodically transfers data securely between providers.
+  \item Participated in the R\&D and prototyping phase for scaling the batch application server across a multi-node environment. Evaluated and implemented distributed coordination technologies including ShedLock, RabbitMQ, and Hazelcast.
+\end{itemize}
+\end{samepage}
+
+
+% \section{Publications}
+% % Newest first. Bold your name. State status honestly.
+% % Delete this section if you have nothing to list.
+% \begin{enumerate}[label={[\arabic*]}, leftmargin=2em]
+%   \item \textbf{[Your Name]}, [Co-author]. \textquotedblleft{}[Paper title].\textquotedblright{}
+%         \textit{[Venue]}, [Year]. [Published / Under review / Preprint]
+% \end{enumerate}
+
+
+\section{Selected Projects}
+
+% Ray Tracing, xv6, MIPS, compiler
+\project{Ray Tracing and Illumination}{\href{https://github.com/anion-hawk/CodesForCourses/tree/master/CSE410-Computer_Graphics/4-Offline3-RayTracing}{[GitHub]}}
+\begin{itemize}
+  \item Implementation of an image generation pipeline using ray tracing and the Phong lighting model to render realistic geometric scenes.
+  \item Technology used: \emph{OpenGL, C++}.
+\end{itemize}
+
+\project{Cryptosystem via TCP Socket}{\href{https://github.com/anion-hawk/CodesForCourses/tree/master/CSE406-Computer_Security/1-Offline01-Cryptography}{[GitHub]}}
+\begin{itemize}
+  \item Implementation of a TCP socket-based cryptosystem using Elliptic Curve Diffie-Hellman key exchange and AES for encryption.
+  \item Technology used: \emph{Python, TCP}.
+\end{itemize}
+
+\project{DiaMate}{\href{https://github.com/anion-hawk/DiaMate}{[GitHub]}}
+\begin{itemize}
+  \item A cross-platform mobile app helping people with diabetes manage their day-to-day activities.
+  \item Technology used: \emph{Flutter, ExpressJS, Firebase, PostgreSQL}.
+\end{itemize}
+
+\project{Implementation of OS Features}{\href{https://github.com/anion-hawk/CodesForCourses/tree/master/CSE314-Operating_System}{[GitHub]}}
+\begin{itemize}
+  \item Implementation of various OS features on the xv6 operating system, such as system calls, scheduling, threading and memory management.
+  \item Technology used: \emph{xv6, C}.
+\end{itemize}
+
+\project{Simple C Compiler}{}
+\begin{itemize}
+  \item Implementation of a simple C compiler from scratch, producing 8086 assembly code. Built a symbol table, lexical analyzer, semantic analyzer, and generated intermediate code.
+  \item Technology used: \emph{Flex, YACC, C++}.
+\end{itemize}
+
+% \project{FoodXpress}{}
+% \begin{itemize}
+%   \item A food delivery website letting users order from multiple restaurants and track their orders. Stack: ExpressJS, PostgreSQL.
+% \end{itemize}
+
+
+\section{Technical Skills}
+\textbf{Languages:} C/C++, Python, Java, JavaScript, x86 Assembly, SQL, TypeScript, Dart\par
+\textbf{Frameworks:} Spring, Hibernate, Flutter, ExpressJS\par
+\textbf{Technologies:} Git, Linux, LaTeX, PostgreSQL, Oracle, RocksDB, Docker, Postman, Wireshark.
+
+
+\section{Awards}
+\award{Silver Award: Blockchain Category}{Blockchain Olympiad Bangladesh}{2024}
+\award{Third Place: Web3 and Blockchain}{Hackathon, BUET CSE Fest}{2023}
+
+
+\section{Test Scores}
+% Include only if useful; delete otherwise.
+\textbf{IELTS Academic:} 8.5/9.0 (Listening: 9.0, Reading: 9.0, Writing: 8.0, Speaking: 7.5)\hfill \textit{Nov 2026}
+
+
+\section{References}
+% Put exactly what you want in each column below.
+% \noindent
+% \begin{minipage}[t]{0.48\textwidth}
+\textbf{Dr. A. B. M. Alim Al Islam}\\ Professor, Department of Computer Science and Engineering,\\ Bangladesh University of Engineering and Technology.\\ Email: \href{mailto:alim_razi@cse.buet.ac.bd}{alim\_razi AT cse DOT buet DOT ac DOT bd}.\\
+Relationship: Undergraduate Thesis Supervisor.
+% \end{minipage}%
+% \hfill
+% \begin{minipage}[t]{0.48\textwidth}
+\par\addvspace{5pt}
+\textbf{Dr. Tarikul Islam Papon}\\ Assistant Professor, Computer Science, University of Massachusetts Boston.\\ Email: \href{mailto:t.papon@umb.edu}{t DOT papon AT umb DOT edu}.\\
+Relationship: Current Research Supervisor.
+% \end{minipage}
+
+\end{document}

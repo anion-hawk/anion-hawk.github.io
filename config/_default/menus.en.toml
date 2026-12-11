@@ -1,0 +1,25 @@
+# -- Main Menu --
+[[main]]
+  name = "Experience"
+  pageRef = "experience"
+  weight = 20
+
+[[main]]
+  name = "Research"
+  pageRef = "research"
+  weight = 30
+
+[[main]]
+  name = "Education"
+  pageRef = "education"
+  weight = 40
+
+[[main]]
+  name = "Projects"
+  pageRef = "projects"
+  weight = 50
+
+[[main]]
+  name = "CV"
+  url = "https://anion-hawk.github.io/cv.pdf"
+  weight = 60
